@@ -1,0 +1,16 @@
+*.dcu
+*.bpl
+*.dcp
+*.exe
+*.dll
+*.map
+*.tds
+*.local
+*.identcache
+*.stat
+*.skincfg
+*.otares
+__history/
+__recovery/
+*.~*
+

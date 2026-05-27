@@ -1,0 +1,54 @@
+package AutoUpgraderProXE10Rio;
+
+{$R *.res}
+{$R 'AUReg.dcr'}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'AutoUpgrader 5.02'}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  designide,
+  vcl;
+
+contains
+  AUReg in 'AUReg.pas' {/auAutoUpgrader in 'auAutoUpgrader.pas',},
+  auAutoUpgrader in 'auAutoUpgrader.pas',
+  auAutoUpgraderAddURL in 'auAutoUpgraderAddURL.pas' {auAddURLForm},
+  auAutoUpgraderEditor in 'auAutoUpgraderEditor.pas' {auAutoUpgraderEditor},
+  auAutoUpgraderPassword in 'auAutoUpgraderPassword.pas' {auAutoUpgraderPasswordForm},
+  auAutoUpgraderUpgradeMsg in 'auAutoUpgraderUpgradeMsg.pas' {auAutoUpgraderUpgradeMessageForm},
+  auAutoUpgraderWizard in 'auAutoUpgraderWizard.pas' {auAutoUpgraderWizardForm},
+  auExtAssociation in 'auExtAssociation.pas',
+  auHTTP in 'auHTTP.pas',
+  auHTTPProxyEditor in 'auHTTPProxyEditor.pas' {auHTTPProxyEditor},
+  auThread in 'auThread.pas',
+  auUtils in 'auUtils.pas';
+
+//auAutoUpgrader in 'auAutoUpgrader.pas',
+  //auAutoUpgraderAddURL in 'auAutoUpgraderAddURL.pas' {auAddURLForm};
+
+end.
