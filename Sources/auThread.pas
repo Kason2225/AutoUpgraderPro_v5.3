@@ -330,8 +330,15 @@ end;
 destructor TauEventThread.Destroy;
 begin
   FTerminated := True; // Terminate
-  if FRunning or (FSuspended and (ResumeThread(FHandle) = 1)) then
+  if FRunning then
+    WaitFor
+  else if FSuspended then
+  begin
+    // Resume thread regardless of suspend count so it can exit cleanly
+    while ResumeThread(FHandle) > 1 do
+      ;  // reduce suspend count until thread is actually resumed
     WaitFor;
+  end;
 
   if FHandle <> 0 then
     CloseHandle(FHandle);
@@ -427,9 +434,19 @@ begin
 end;
 
 function TauEventThread.RecreateThread: TauEventThread;
+var
+  WaitResult: DWord;
 begin
-  if FRunning then
-    TerminateThread(Handle, 0);
+  if FRunning or FSuspended then
+  begin
+    FTerminated := True;
+    if FSuspended then
+      Resume;
+    // Wait up to 5 seconds for thread to finish gracefully
+    WaitResult := WaitForSingleObject(FHandle, 5000);
+    if WaitResult = WAIT_TIMEOUT then
+      TerminateThread(FHandle, 0);
+  end;
   Result := CreateThread;
   Free;
 end;
